@@ -10,7 +10,7 @@ for line in sys.stdin:
     numbers.append(int(line.strip()))
 
 
-def partition(a, lo, hi):
+def quick_sort(a, lo, hi):
     if lo >= hi: return
 
     pivot = a[hi]
@@ -22,14 +22,11 @@ def partition(a, lo, hi):
             j+=1
     a[hi], a[j] = a[j], a[hi]
 
-    partition(a, lo, j-1)
-    partition(a, j+1, hi)
+    quick_sort(a, lo, j-1)
+    quick_sort(a, j+1, hi)
 
     return a
 
 
-def quick_sort():
-    return True
-
 print("Original Input: ", numbers)
-print("Quick-Sorted Output: ", partition(numbers, 0, len(numbers) - 1))
+print("Quick-Sorted Output: ", quick_sort(numbers, 0, len(numbers) - 1))

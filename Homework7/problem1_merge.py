@@ -1,5 +1,5 @@
 '''
-Problem 1: Merge Sort, Quick Sort, and Insertion Sort
+Problem 1: Merge Sort
 '''
 
 import sys
@@ -41,6 +41,7 @@ def merge(left, right):
     output.extend(right[j:])
     output.extend(left[i:])
     return output
+
 
 print("Original Input: ", numbers)
 print("Merge-Sorted Output: ", merge_sort(numbers))
