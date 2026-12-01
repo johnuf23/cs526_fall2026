@@ -48,7 +48,7 @@ python3 problem1_insertion.py < inputs/large.txt
 ### Radix Sort:
 For my radix sort, I used the method where you format each number by adding 10^(max value's total digits) to each number so that they would all have a leading 1, removing the need for placing leading zeros. I utilize 10 buckets because the items to sort are integers of base 10. I use three different helper functions - one to get the max digits of the largest value of the input, one to transform all the numbers in the input with leading 1s, and finally one to reverse them back to normal after the radix sort completes.
 
-Algorithm:
+### Algorithm:
 For the radix_sort function, I take an input of an updated array (leading 1s) and the number of digits of the greatest value (d). Then I perform d number of passes, each time creating a new list of 10 empty buckets. Within each pass, I get the digit based on the current pass, so for example, on the first pass I want the last digit, so I divide the number by 10^0, and take the modulo 10 of that to get the ones digit. Then I append that number into the bucket of that digit value. On the second pass, each number is divided by 10^1, then modulo by 10 so we get the value of the tens digit, and so on until we've touched every possible digit. 
 
 After each value in that pass is sorted into the buckets list, we take all those values and append them in order into a new empty list, which is what we sort from on the next pass (the same list "a").
@@ -71,19 +71,19 @@ python3 problem2.py < inputs/large.txt
 Since each man and woman needs to hold data on who their current match is, their preferences, etc. I decided to make each man and woman a class so I could easily reference this data.
 
 ### Data Structures Chosen:
-For the men's preferences, I used a stack. This works because the men go down their preferences and never revisit the women since they cannot propose twice to the same woman. Once he tries the one on top of the stack (his current highest available choice), that woman is popped off the stack.
+For the men's preferences, I used a stack. This works because the men go down their preferences and never revisit the women since they cannot propose twice to the same woman. Once he proposes to the one on top of the stack (his current highest available choice), that woman is popped off the stack for good.
 
 For the women's rankings, I used a dictionary to pair each man's name with a key that could easily be used as a numerical ranking.
 
 For the current matches, each man/woman object holds a reference to their match, so I don't need a list of the matches.
 
-For the unmatched men, I used a queue. The order of proposals does not matter, and to keep it simple visually, every time a man proposes he either leaves the queue entirely (if finds a match) or get booted to the end of the queue. If a man get usurped by a new proposer, he will also go to the end of the queue.
+For the unmatched men, I used a queue. The order of proposals does not matter, and to keep it simple visually, every time a man proposes he either leaves the queue entirely (if finds a match) or gets booted to the end of the queue. If a man gets usurped by a new proposer, he will also go to the end of the queue.
 
 ### Why the final output is stable
 The final output is stable because the women can only trade up, and the men cannot propose to the same woman more than once. No proposer is ever rejected by a valid partner, so each proposer ends with the best-case scenario of the women who are still available.
 
 
-Algorithm:
+### Algorithm:
 For the main algorithm, we get the man at the front of the unmatched_men queue and that man's top available choice from his personal stack. Then we perform the three checks:
 
 1. If she is available, we simply match the two and set the woman's current ranking of her match to that man's key in her dictionary.
