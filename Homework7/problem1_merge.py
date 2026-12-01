@@ -37,7 +37,7 @@ def merge(left, right):
         else:
             output.append(right[j])
             j+=1
-    #either i or j are out of range, append rest of either side to output
+    #append rest of either side to output
     output.extend(right[j:])
     output.extend(left[i:])
     return output
