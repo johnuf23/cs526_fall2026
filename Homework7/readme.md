@@ -67,10 +67,6 @@ python3 problem2.py < inputs/large.txt
 
 
 # Problem3:
-data structures for mens prefs, womens rankings
-current matches, and list of unmatched men
-
-explain why final matching is stable
 
 Since each man and woman needs to hold data on who their current match is, their preferences, etc. I decided to make each man and woman a class so I could easily reference this data.
 
