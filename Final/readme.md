@@ -15,6 +15,18 @@ To make the neighbor checks fast, I store the grid as one flat list instead of a
 Since dp counts steps and not cells, the lowest cells start at 0, and the answer is already the path length (cells minus one) that the problem asks for.
 
 
+### How to Run:
+Download all files from /Final onto your machine, open the command prompt, and call any of the following commands:
+
+python3 problem1.py < inputs/ski_input1.txt
+python3 problem1.py < inputs/ski_input2.txt
+python3 problem1.py < inputs/ski_input3.txt
+python3 problem1.py < inputs/ski_input4.txt
+python3 problem1.py < inputs/ski_input5.txt
+python3 problem1.py < inputs/ski_input6.txt
+python3 problem1.py < inputs/ski_input7.txt
+python3 problem1.py < inputs/ski_input8.txt
+
 
 ## Problem 2:
 
