@@ -4,7 +4,7 @@ Problem 2: Flood
 
 import sys
 
-data = sys.stdin.buffer.read().split()
+data = sys.stdin.buffer.read().split()  #read all at once
 no_of_cracks = int(data[0])
 threshold = int(data[1])
 drain_per_time = int(data[2])

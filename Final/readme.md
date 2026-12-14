@@ -1,5 +1,6 @@
 # Final Exam Readme - John Ficek METCS 526
 
+All example inputs are in the executions folder, with the naming convention: problem_numberrange.png
 
 ## Problem 1:
 
@@ -57,3 +58,28 @@ python3 problem2.py < inputs/flood_9.txt
 python3 problem2.py < inputs/flood_10.txt
 python3 problem2.py < inputs/flood_11.txt
 python3 problem2.py < inputs/flood_12.txt
+
+
+## Problem 3:
+
+### Algorithm:
+The heart of my kruskal's algorithm is: look at the trail edges from cheapest to most expensive and keep a trail only if it connects two locations that are not already connected to each other. An MST on n locations always has exactly n - 1 trails, so once I have chosen that many I can stop early instead of looking at the remaining edges, therefore this is a greedy algorithm.
+
+For the disjoint set structure, every location starts in its own group, and each group is stored as a tree where the root is the group's identity. The find(x) method follows parent pointers up to the root, so two locations are already connected exactly when find() returns the same root for both. union(a, b) finds the roots of both locations. If the roots are the same, the two locations are already connected, so adding this trail would close a cycle, and union returns False and the trail is skipped. If the roots are different, it merges the two groups by attaching one root under the other and returns True, and the trail is added to the answer. Because union returns True or False, it doubles as the cycle check, so Kruskal's doesn't need a separate function.
+
+I used two optimizations so find and union stay close to constant time. The first is path compression: during find(), every node on the path is pointed directly at the root, so later lookups for those nodes are a single step. The second is union by rank: rank is an upper bound on the height of a tree, and when merging I always attach the shorter tree under the taller one, which keeps the trees from turning into long chains. The rank only increases when two trees of equal rank are merged.
+
+If the loop finishes and I have fewer than n - 1 trails, then at least two groups were never joined by any trail, so no spanning tree exists and the program prints "Cannot connect all sites". A single location needs 0 trails, so it correctly returns a cost of 0.
+
+
+### How to Run:
+Download all files from /Final onto your machine, open the command prompt, and call any of the following commands:
+
+python3 problem3.py < inputs/park_input1.txt
+python3 problem3.py < inputs/park_input2.txt
+python3 problem3.py < inputs/park_input3.txt
+python3 problem3.py < inputs/park_input4.txt
+python3 problem3.py < inputs/park_input5.txt
+python3 problem3.py < inputs/park_input6.txt
+python3 problem3.py < inputs/park_input7.txt
+python3 problem3.py < inputs/park_input8.txt
